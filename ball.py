@@ -1,4 +1,6 @@
 from pico2d import *
+
+import common
 import game_world
 import game_framework
 import random
@@ -11,13 +13,16 @@ class Ball:
             Ball.image = load_image('ball21x21.png')
         self.x = x if x else random.randint(100, 1180)
         self.y = y if y else random.randint(100, 924)
+        self.screen_x = self.x
+        self.screen_y = self.y
 
     def draw(self):
-        self.image.draw(self.x, self.y)
+        self.image.draw(self.screen_x, self.screen_y)
         draw_rectangle(*self.get_bb())
 
     def update(self):
-        pass
+        self.screen_x = self.x - common.court.window_left
+        self.screen_y = self.y - common.court.window_bottom
 
     def get_bb(self):
         return self.x - 10, self.y - 10, self.x + 10, self.y + 10
