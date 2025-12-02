@@ -25,7 +25,7 @@ class Ball:
         self.screen_y = self.y - common.court.window_bottom
 
     def get_bb(self):
-        return self.x - 10, self.y - 10, self.x + 10, self.y + 10
+        return self.screen_x - 10, self.screen_y - 10, self.screen_x + 10, self.screen_y + 10
 
     def handle_collision(self, group, other):
         if group == 'boy:ball':
