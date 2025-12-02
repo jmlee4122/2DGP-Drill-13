@@ -30,9 +30,10 @@ def init():
 
     common.boy = Boy()
     game_world.add_object(common.boy, 1)
+    game_world.add_collision_pair('boy:ball', common.boy, None)
 
-    common.balls = [Ball() for i in range(100)]
-    for ball in common.balls:
+    balls = [Ball() for i in range(100)]
+    for ball in balls:
         game_world.add_object(ball, 2)
         game_world.add_collision_pair('boy:ball', None, ball)
 

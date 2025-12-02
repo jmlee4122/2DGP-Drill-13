@@ -53,12 +53,12 @@ class Idle:
     def draw(self):
         # sx = common.court.cw // 2
         # sy = common.court.ch // 2
-        sx = self.boy.x - common.court.window_left
-        sy = self.boy.y - common.court.window_bottom
+        self.boy.sx = self.boy.x - common.court.window_left
+        self.boy.sy = self.boy.y - common.court.window_bottom
         if self.boy.face_dir == 1:  # right
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 300, 100, 100, sx, sy)
+            self.boy.image.clip_draw(int(self.boy.frame) * 100, 300, 100, 100, self.boy.sx, self.boy.sy)
         else:  # face_dir == -1: # left
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 200, 100, 100, sx, sy)
+            self.boy.image.clip_draw(int(self.boy.frame) * 100, 200, 100, 100, self.boy.sx, self.boy.sy)
 
 
 class Run:
@@ -81,26 +81,27 @@ class Run:
     def draw(self):
         # sx = common.court.cw // 2
         # sy = common.court.ch // 2
-        sx = self.boy.x - common.court.window_left
-        sy = self.boy.y - common.court.window_bottom
+        self.boy.sx = self.boy.x - common.court.window_left
+        self.boy.sy = self.boy.y - common.court.window_bottom
         if self.boy.xdir == 0: # 위 아래로 움직이는 경우
             if self.boy.face_dir == 1: # right
-                self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, sx, sy)
+                self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, self.boy.sx, self.boy.sy)
             else:
-                self.boy.image.clip_draw(int(self.boy.frame) * 100, 0, 100, 100, sx, sy)
+                self.boy.image.clip_draw(int(self.boy.frame) * 100, 0, 100, 100, self.boy.sx, self.boy.sy)
         elif self.boy.xdir == 1:
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, sx, sy)
+            self.boy.image.clip_draw(int(self.boy.frame) * 100, 100, 100, 100, self.boy.sx, self.boy.sy)
         else:
-            self.boy.image.clip_draw(int(self.boy.frame) * 100, 0, 100, 100, sx, sy)
+            self.boy.image.clip_draw(int(self.boy.frame) * 100, 0, 100, 100, self.boy.sx, self.boy.sy)
 
 
 class Boy:
     def __init__(self):
-
+        self.ball_count = 0
         self.font = load_font('ENCR10B.TTF', 16)
 
         # 소년의 초기 위치를 맵 전체의 가운데로 설정
         self.x, self.y = common.court.w / 2, common.court.h / 2
+        self.sx, self.sy = common.court.w / 2, common.court.h / 2
 
         self.frame = 0
         self.face_dir = 1
@@ -151,7 +152,7 @@ class Boy:
 
     # fill here
     def get_bb(self):
-        return self.x - 20, self.y - 50, self.x + 20, self.y + 50
+        return self.sx - 20, self.sy - 50, self.sx + 20, self.sy + 50
 
     def handle_collision(self, group, other):
         if group == 'boy:ball':
