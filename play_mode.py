@@ -35,7 +35,6 @@ def init():
     for ball in common.balls:
         game_world.add_object(ball, 2)
         game_world.add_collision_pair('boy:ball', None, ball)
-        game_world.add_collision_pair('zombie:ball', None, ball)
 
 def finish():
     game_world.clear()
